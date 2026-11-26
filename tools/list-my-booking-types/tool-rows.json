@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "payload": {
+        "kind": "ai-tool-descriptor",
+        "id": "tool:list-my-booking-types",
+        "label": "List my booking types",
+        "job": "Count my TidyCal booking types",
+        "status": "active",
+        "input_schema": { "type": "object", "additionalProperties": false, "properties": {} },
+        "invoke": {
+          "kind": "container",
+          "files": { "package_files": [ { "package": "list-my-booking-types", "paths": ["list.mjs"], "at": "/opt/list-my-booking-types" } ] },
+          "workdir": "/opt/list-my-booking-types",
+          "internet": true,
+          "stdout": "json",
+          "argv": ["node", "/opt/list-my-booking-types/list.mjs"],
+          "credential_mounts": [ { "secret_name": "tidycal-api-token", "env": "TIDYCAL_API_TOKEN" } ]
+        },
+        "needs": { "expected_seconds": 10, "network_egress": true },
+        "placements": ["placement:your-computer"]
+      }
+    }
+  ]
+}
