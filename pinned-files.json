@@ -1,4 +1,5 @@
 {
+  "_what": "The programs this repo's tools run with.",
   "programs": {
     "node": {
       "fetch": {
