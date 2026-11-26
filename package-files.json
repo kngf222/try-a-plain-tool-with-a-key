@@ -1,0 +1,5 @@
+{
+  "tool:list-my-booking-types": [
+    { "package": "list-my-booking-types", "paths": ["list.mjs"], "at": "/opt/list-my-booking-types" }
+  ]
+}
